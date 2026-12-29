@@ -80,6 +80,15 @@ class SqidsBlocklistTest extends TestCase
         $this->assertSame([1000], $sqids->decode($sqids->encode([1000])));
     }
 
+    public function testDefaultBlocklistContainsLeetVariantsOfShortWords()
+    {
+        $sqids = new Sqids('1LPXd95noBgzSmvRTwUrExyciAuM8s6H0', 2);
+
+        $this->assertSame('5wy', $sqids->encode([695])); // without blocklist, would've been "go0"
+        $this->assertSame([695], $sqids->decode('5wy'));
+        $this->assertSame([695], $sqids->decode('go0'));
+    }
+
     public function testBlocklistFilteringInConstructor()
     {
         // lowercase blocklist in only-uppercase alphabet
